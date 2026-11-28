@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>ことばの栞 · JLPT N5–N2 場面日本語</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-level="N5">
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button id="btnMobileMenu" class="icon-btn mobile-only level-only" aria-label="展开场景目录" title="场景目录">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <button id="modeSeal" class="brand-seal" title="点击印章切换模式：級別学習帳 ⇄ 場面別国語辞典 ⇄ 精読アーカイブ" aria-label="切换网站模式">
+          <span id="sealChar">級</span>
+          <span class="seal-swap" aria-hidden="true">⇄</span>
+        </button>
+        <div class="brand-text">
+          <h1>ことばの栞</h1>
+          <div class="brand-sub" id="brandSub">級別学習帳 · JLPT N5–N2　<b>⇄ 点印章切换</b></div>
+        </div>
+      </div>
+
+      <!-- Reader-mode quick header pill -->
+      <div class="reader-header-meta reader-only">
+        <span class="stat-chip" id="readerHeaderStats">0 篇文章 · 0 个归档词</span>
+        <button id="btnOpenNewPassageTop" class="btn-ink">＋ 粘贴归档新日语</button>
+      </div>
+
+      <!-- Dictionary-mode search -->
+      <div class="dict-search-wrap dict-only">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="dictSearchInput" type="search" placeholder="ことばを引く — 単語・かな・中文・用例" autocomplete="off" />
+      </div>
+
+      <!-- Global Quick Search -->
+      <div class="search-wrap level-only">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="searchInput" type="search" placeholder="搜索单词、假名、中文释义或例句..." autocomplete="off" />
+        <label class="search-scope" title="开启后在当前等级全部场景中搜索">
+          <input type="checkbox" id="searchAllScenes" checked />
+          <span>全级搜索</span>
+        </label>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="overall-badge level-only" id="overallProgressBadge" title="总学习进度">
+          <span class="dot"></span>
+          <span id="overallMasteredText">已掌握 0 / 0</span>
+        </div>
+        <button id="btnThemeToggle" class="icon-btn" title="切换深色/浅色主题" aria-label="切换主题">
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4 Main JLPT Level Sections Bar -->
+    <nav class="level-nav level-only" aria-label="JLPT 等级选择">
+      <div class="level-nav-inner" id="levelCardsContainer">
+        <!-- Rendered by JS: N5, N4, N3, N2 -->
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="workspace level-only">
+    <!-- Left Sidebar: Scene Tree -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div>
+          <div class="sidebar-kicker" id="sidebarLevelTag">JLPT N5</div>
+          <h2 class="sidebar-title">场景分类目录</h2>
+        </div>
+        <button id="btnCloseSidebar" class="icon-btn mobile-only" aria-label="关闭目录">✕</button>
+      </div>
+
+      <div class="sidebar-quick-actions">
+        <button id="btnSelectAllLevel" class="scene-all-btn active">
+          <span>📚 本级全部单词</span>
+          <span class="count-pill" id="sidebarAllCount">0</span>
+        </button>
+        <button id="btnSelectStarred" class="scene-all-btn">
+          <span>⭐ 本级生词收藏本</span>
+          <span class="count-pill" id="sidebarStarCount">0</span>
+        </button>
+      </div>
+
+      <div class="chapter-tree" id="chapterTree">
+        <!-- Rendered by JS -->
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Study Content -->
+    <main class="main-content">
+      <!-- Scene Hero & Stats -->
+      <section class="scene-banner">
+        <div class="scene-banner-top">
+          <div>
+            <div class="breadcrumb" id="sceneBreadcrumb">N5 入门级 · 全部场景</div>
+            <h2 class="scene-heading" id="sceneHeading">本级全部单词</h2>
+          </div>
+          <div class="mode-switcher" role="tablist" aria-label="学习模式">
+            <button class="mode-btn active" data-mode="list" role="tab" aria-selected="true">
+              <span>📖 词表精学</span>
+            </button>
+            <button class="mode-btn" data-mode="flashcard" role="tab" aria-selected="false">
+              <span>🃏 闪卡背诵</span>
+            </button>
+            <button class="mode-btn" data-mode="quiz" role="tab" aria-selected="false">
+              <span>🎧 听力测验</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Difficulty & Mastery Filter Bar -->
+        <div class="filter-bar">
+          <div class="filter-group" aria-label="按学习难度筛选">
+            <span class="filter-label">学习难度：</span>
+            <button class="chip active" data-diff="all">全部 <span class="chip-num" id="diffCountAll">0</span></button>
+            <button class="chip chip-d1" data-diff="1">★ 基础 <span class="chip-num" id="diffCount1">0</span></button>
+            <button class="chip chip-d2" data-diff="2">★★ 进阶 <span class="chip-num" id="diffCount2">0</span></button>
+            <button class="chip chip-d3" data-diff="3">★★★ 难点 <span class="chip-num" id="diffCount3">0</span></button>
+          </div>
+
+          <div class="filter-group" aria-label="按掌握状态筛选">
+            <span class="filter-label">学习状态：</span>
+            <select id="statusFilter" class="compact-select">
+              <option value="all">全部状态</option>
+              <option value="unlearned">未学习</option>
+              <option value="review">需复习</option>
+              <option value="mastered">已掌握</option>
+              <option value="starred">已收藏 ★</option>
+            </select>
+          </div>
+
+          <div class="filter-group mask-controls" id="maskControls">
+            <label class="toggle-pill"><input type="checkbox" id="toggleHideKana" /><span>遮挡假名</span></label>
+            <label class="toggle-pill"><input type="checkbox" id="toggleHideMeaning" /><span>遮挡释义</span></label>
+            <label class="toggle-pill"><input type="checkbox" id="toggleHideTrans" /><span>遮挡译文</span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Audio Player & Playlist Bar -->
+      <section class="audio-bar" aria-label="日语音频播放控制">
+        <div class="audio-bar-left">
+          <button id="btnPlaylistToggle" class="btn-primary audio-play-all">
+            <svg id="playAllIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+            <span id="playAllText">场景连播 (磨耳朵)</span>
+          </button>
+          <button id="btnAudioStop" class="btn-ghost" title="停止播放" disabled>停止</button>
+          <select id="playlistMode" class="compact-select" title="连播模式">
+            <option value="both">连播：单词 + 例句</option>
+            <option value="word">连播：仅朗读单词</option>
+            <option value="example">连播：仅朗读例句</option>
+          </select>
+        </div>
+
+        <div class="audio-bar-right">
+          <div class="speed-control" title="朗读语速">
+            <span class="audio-meta-label">语速</span>
+            <button class="speed-btn" data-rate="0.75">0.75x</button>
+            <button class="speed-btn active" data-rate="0.95">1.0x</button>
+            <button class="speed-btn" data-rate="1.2">1.2x</button>
+          </div>
+
+          <div class="engine-control" title="日语发音引擎">
+            <span class="audio-meta-label">音源</span>
+            <select id="audioEngineSelect" class="compact-select">
+              <option value="auto">自动优选 (词句全支持)</option>
+              <option value="google">Google 日语语音 (清晰)</option>
+              <option value="cn">国内线路 (有道词+百度句)</option>
+              <option value="speech">浏览器本地语音 (离线)</option>
+            </select>
+            <select id="voiceSelect" class="compact-select" style="display:none" title="选择日语发音人"></select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Audio Now-Playing Toast -->
+      <div id="audioStatusBanner" class="audio-status-banner hidden">
+        <div class="wave-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <span id="audioStatusText">正在朗读...</span>
+      </div>
+
+      <!-- Mode 1: Vocabulary Card List -->
+      <section id="viewList" class="study-view">
+        <div class="list-summary-bar">
+          <span id="listSummaryText">共 0 个单词</span>
+          <div class="list-summary-actions">
+            <button id="btnMarkSceneMastered" class="btn-text">将本页全部标为已掌握</button>
+          </div>
+        </div>
+        <div id="vocabGrid" class="vocab-grid"></div>
+        <div id="paginationBar" class="pagination-bar"></div>
+      </section>
+
+      <!-- Mode 2: Flashcard Study -->
+      <section id="viewFlashcard" class="study-view hidden">
+        <div class="flashcard-stage">
+          <div class="fc-header">
+            <span id="fcCounter">1 / 10</span>
+            <div class="fc-controls-mini">
+              <button id="btnFcShuffle" class="btn-ghost">🔀 随机乱序</button>
+              <label class="toggle-pill"><input type="checkbox" id="fcAutoPlay" checked /><span>切卡自动发音</span></label>
+            </div>
+          </div>
+
+          <div class="flashcard" id="flashcardEl" tabindex="0" role="button" aria-label="点击翻转闪卡">
+            <div class="flashcard-inner" id="flashcardInner">
+              <!-- Front -->
+              <div class="fc-face fc-front">
+                <div class="fc-top-badges">
+                  <span class="diff-badge" id="fcDiffBadge">★ 基础</span>
+                  <span class="fc-scene-tag" id="fcSceneTag">场景</span>
+                  <button class="star-btn" id="fcStarBtn" title="收藏生词">☆</button>
+                </div>
+                <div class="fc-word-main" id="fcWord">単語</div>
+                <div class="fc-kana-hint" id="fcKanaFront">たんご</div>
+                <div class="fc-audio-row">
+                  <button class="audio-pill-btn" id="fcPlayWord">🔊 朗读单词 (A)</button>
+                </div>
+                <div class="fc-flip-hint">点击卡片或按空格键查看释义与例句</div>
+              </div>
+              <!-- Back -->
+              <div class="fc-face fc-back">
+                <div class="fc-top-badges">
+                  <span class="diff-badge" id="fcDiffBadgeBack">★ 基础</span>
+                  <span class="fc-word-mini" id="fcWordBack">単語（たんご）</span>
+                  <button class="star-btn" id="fcStarBtnBack" title="收藏生词">☆</button>
+                </div>
+                <div class="fc-meaning" id="fcMeaning">释义</div>
+                <div class="fc-example-card" id="fcExampleBox">
+                  <div class="fc-example-jp" id="fcExampleJp">例句</div>
+                  <div class="fc-example-cn" id="fcExampleCn">翻译</div>
+                  <div class="fc-audio-row">
+                    <button class="audio-pill-btn" id="fcPlayWordBack">🔊 单词 (A)</button>
+                    <button class="audio-pill-btn accent" id="fcPlayExample">🔊 例句 (S)</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc-footer">
+            <button id="btnFcPrev" class="btn-ghost">← 上一个</button>
+            <div class="fc-rate-group">
+              <button class="rate-btn rate-review" data-status="review">需复习 (1)</button>
+              <button class="rate-btn rate-mastered" data-status="mastered">已掌握 (2)</button>
+            </div>
+            <button id="btnFcNext" class="btn-ghost">下一个 →</button>
+          </div>
+          <p class="shortcut-tip">快捷键：Space 翻卡 · A 读单词 · S 读例句 · ←/→ 切词 · 1 需复习 · 2 已掌握</p>
+        </div>
+      </section>
+
+      <!-- Mode 3: Listening & Meaning Quiz -->
+      <section id="viewQuiz" class="study-view hidden">
+        <div class="quiz-stage">
+          <div class="quiz-header">
+            <div class="quiz-mode-pills">
+              <button class="chip active" data-quiztype="meaning">看词+听音选释义</button>
+              <button class="chip" data-quiztype="listening">纯听力辨词 (盲听)</button>
+            </div>
+            <div class="quiz-stats">
+              <span>进度 <strong id="quizProgress">0/10</strong></span>
+              <span>正确率 <strong id="quizAccuracy">100%</strong></span>
+              <span>连对 <strong id="quizStreak">0</strong> 🔥</span>
+            </div>
+          </div>
+
+          <div class="quiz-card" id="quizCard">
+            <div class="quiz-prompt-area">
+              <div class="quiz-badge-row">
+                <span class="diff-badge" id="quizDiffBadge">★ 基础</span>
+                <span class="fc-scene-tag" id="quizSceneTag">场景</span>
+              </div>
+              <div class="quiz-question-word" id="quizQuestionWord">単語</div>
+              <div class="quiz-question-kana" id="quizQuestionKana">たんご</div>
+              <div class="quiz-audio-btns">
+                <button class="audio-pill-btn accent" id="btnQuizPlayWord">🔊 播放单词发音</button>
+                <button class="audio-pill-btn" id="btnQuizPlayExample">🔊 听例句提示</button>
+              </div>
+            </div>
+
+            <div class="quiz-options" id="quizOptions"></div>
+
+            <div class="quiz-feedback hidden" id="quizFeedback">
+              <div id="quizFeedbackMsg" class="quiz-feedback-msg"></div>
+              <div id="quizFeedbackExample" class="quiz-feedback-example"></div>
+              <button id="btnQuizNext" class="btn-primary">下一题 →</button>
+            </div>
+          </div>
+
+          <div class="quiz-summary hidden" id="quizSummary">
+            <h3>🎉 本轮测验完成！</h3>
+            <div class="quiz-score-big" id="quizScoreBig">8 / 10</div>
+            <p id="quizSummaryNote"></p>
+            <div class="quiz-summary-actions">
+              <button id="btnQuizRestart" class="btn-primary">再来一轮 (10题)</button>
+              <button id="btnQuizWrongOnly" class="btn-ghost hidden">重练本轮错题</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============ 場面別国語辞典 (Dictionary mode) ============ -->
+  <main id="dictApp" class="dict-app dict-only">
+    <section id="dictHome">
+      <div class="dict-kicker">KOTOBA NO SHIORI — 場面別国語辞典 · JLPT N5–N2</div>
+      <div class="dict-hero-row">
+        <h2 class="dict-headline">場面で引く、<br /><mark>日本語の国語辞典</mark>。</h2>
+        <div class="dict-hero-actions">
+          <span class="stat-chip" id="dictStatChip">16 の場面 · 0 語</span>
+          <button id="btnRandom10" class="btn-outline">⤮ 随机复习 10 词</button>
+        </div>
+      </div>
+      <p class="dict-note">用例は日本語で書かれています。カードを選ぶと、その場面の言葉を N5 から N2 の順にまとめて引けます。単語をタップすると読み上げます。</p>
+      <div class="dict-legend">
+        <span><b class="lv-badge lv-N5">N5</b>入門</span>
+        <span><b class="lv-badge lv-N4">N4</b>基礎</span>
+        <span><b class="lv-badge lv-N3">N3</b>中級</span>
+        <span><b class="lv-badge lv-N2">N2</b>上級</span>
+        <span>· 同じ語が複数の級に出る場合は、いちばんやさしい級に収録</span>
+      </div>
+      <div class="scene-grid" id="sceneGrid"></div>
+    </section>
+
+    <section id="dictScene" class="hidden">
+      <div class="scene-topnav">
+        <button id="btnBackScenes" class="link-back">← 場面一覧へ戻る</button>
+        <div class="scene-pager" id="scenePager">
+          <button id="btnPrevScene" class="btn-outline">‹ 前の場面</button>
+          <button id="btnNextScene" class="btn-outline">次の場面 ›</button>
+        </div>
+      </div>
+      <header class="scene-hero" id="sceneHero">
+        <div class="scene-hero-seal" id="sceneSeal">人</div>
+        <div>
+          <div class="scene-hero-no" id="sceneNo">01</div>
+          <h2 id="sceneTitle">人と関係</h2>
+          <p id="sceneDesc"></p>
+        </div>
+        <div class="scene-hero-stat"><strong id="sceneCount">0</strong><span>語</span></div>
+      </header>
+      <div class="scene-toolbar">
+        <div class="lv-tabs" id="lvTabs"></div>
+        <div class="scene-toolbar-right">
+          <input id="sceneFilterInput" class="scene-filter" type="search" placeholder="この場面で絞り込む…" autocomplete="off" />
+          <button id="btnScenePlay" class="btn-ink">▶ 連続再生</button>
+        </div>
+      </div>
+      <div class="dict-list" id="dictList"></div>
+      <div id="dictSentinel" class="dict-sentinel"></div>
+    </section>
+
+    <div id="dictNowPlaying" class="now-playing hidden">
+      <div class="wave-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <span id="dictNowText">再生中…</span>
+      <button id="btnDictStop">停止</button>
+    </div>
+  </main>
+
+  <!-- ============ 精読アーカイブ (Japanese Reading & Word Collector Studio) ============ -->
+  <main id="readerApp" class="reader-app reader-only">
+    <div class="reader-layout">
+      <!-- Left Column: Folders & Archived Passages -->
+      <aside class="reader-sidebar">
+        <div class="reader-sidebar-head">
+          <div>
+            <div class="sidebar-kicker">ARCHIVE FOLDERS</div>
+            <h2 class="sidebar-title">文章归档文件夹</h2>
+          </div>
+          <button id="btnAddFolder" class="btn-outline mini-btn" title="新建文件夹">＋ 文件夹</button>
+        </div>
+
+        <button id="btnNewPassage" class="btn-ink reader-new-btn">＋ 粘贴日语并归档</button>
+
+        <div id="folderTree" class="folder-tree"></div>
+      </aside>
+
+      <!-- Center Column: Paste Composer OR Interactive Reader + Audio Follow Player -->
+      <section class="reader-main">
+        <!-- Paste & Archive Composer (toggleable) -->
+        <div id="pasteComposer" class="paste-composer hidden">
+          <div class="composer-head">
+            <h3>📝 粘贴日语文章并归档</h3>
+            <button id="btnCloseComposer" class="btn-ghost mini-btn">收起</button>
+          </div>
+          <div class="composer-row">
+            <input id="inputPassageTitle" type="text" class="composer-input" placeholder="给这段日语起个标题（如：NHKニュース・春の天気）" />
+            <select id="selectPassageFolder" class="compact-select"></select>
+            <input id="inputNewFolderInline" type="text" class="composer-input small" placeholder="或输入新文件夹名…" />
+          </div>
+          <textarea id="inputPassageBody" class="composer-textarea" rows="7" placeholder="在这里粘贴任意一段日语文章、新闻、小说或对话。保存后即可随时调出朗读，并点击任意日语单词进行日语释义查询、5色标记与场景归类…"></textarea>
+          <div class="composer-foot">
+            <span class="composer-hint">支持任意长度日语文本，自动按句切分朗读框与可点击单词</span>
+            <div class="composer-actions">
+              <button id="btnCancelComposer" class="btn-ghost">取消</button>
+              <button id="btnSavePassage" class="btn-ink">保存到文件夹并开始学习</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reader Audio Follow & Voice Control Box -->
+        <div class="reader-player-box" aria-label="文章朗读与语音控制">
+          <div class="rp-transport">
+            <button id="btnReadPrev" class="rp-btn" title="后退一句 (上一句)">⏮ 后退</button>
+            <button id="btnReadPlayPause" class="rp-btn rp-play" title="开始朗读 / 暂停">▶ 朗读</button>
+            <button id="btnReadNext" class="rp-btn" title="前进一句 (下一句)">前进 ⏭</button>
+            <button id="btnReadStop" class="rp-btn" title="停止朗读">■</button>
+            <span class="rp-progress" id="rpProgress">准备就绪</span>
+          </div>
+
+          <div class="rp-voice-box" title="语音切换框">
+            <span class="audio-meta-label">语音</span>
+            <select id="readerEngineSelect" class="compact-select">
+              <option value="auto">自动优选 (推荐)</option>
+              <option value="google">Google 日语语音</option>
+              <option value="cn">国内线路 (百度/有道)</option>
+              <option value="speech">浏览器本地语音</option>
+            </select>
+            <select id="readerVoiceSelect" class="compact-select hidden" title="选择具体日语发音人"></select>
+            <select id="readerRateSelect" class="compact-select" title="朗读语速">
+              <option value="0.75">0.75x 慢速</option>
+              <option value="0.9">0.9x 适中</option>
+              <option value="1.0" selected>1.0x 正常</option>
+              <option value="1.2">1.2x 快速</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Active Passage Header + Click-Color Legend -->
+        <article class="reader-paper">
+          <div class="reader-paper-head">
+            <div>
+              <div class="reader-folder-crumb" id="readerFolderCrumb">📁 未选择文章</div>
+              <h2 class="reader-passage-title" id="readerPassageTitle">请选择左侧文章，或点击「粘贴日语并归档」</h2>
+            </div>
+            <div class="reader-paper-actions">
+              <button id="btnEditPassage" class="btn-ghost mini-btn">编辑</button>
+              <button id="btnDeletePassage" class="btn-ghost mini-btn">删除</button>
+            </div>
+          </div>
+
+          <div class="click-color-legend">
+            <span>点击单词变色循环：</span>
+            <i class="legend-dot c1">1次 緑</i>
+            <i class="legend-dot c2">2次 青</i>
+            <i class="legend-dot c3">3次 橙</i>
+            <i class="legend-dot c4">4次 赤</i>
+            <i class="legend-dot c0">5次 恢复</i>
+            <span class="legend-tip">· 再次点击右下角显示查看次数，并自动按国语辞典场景归档</span>
+          </div>
+
+          <div id="readerTextBody" class="reader-text-body">
+            <!-- Rendered sentence boxes (.read-seg) with clickable word tokens (.tok-word) -->
+          </div>
+        </article>
+      </section>
+
+      <!-- Right Column: Live Japanese Word Inspector + Categorized Word Archive -->
+      <aside class="reader-right">
+        <!-- Live Japanese-to-Japanese Dictionary Card -->
+        <section class="inspector-card" id="wordInspector">
+          <div class="inspector-empty" id="inspectorEmpty">
+            <div class="inspector-seal">語</div>
+            <p>点击文章中的任意日语单词<br />将在此显示 <strong>日本語語釈</strong>、等级与国语辞典场景，并自动标红归档</p>
+          </div>
+
+          <div class="inspector-content hidden" id="inspectorContent">
+            <div class="inspector-top">
+              <div>
+                <div class="inspector-word-row">
+                  <span class="inspector-word" id="insWord">旅行</span>
+                  <span class="inspector-kana" id="insKana">りょこう</span>
+                </div>
+                <div class="inspector-badges" id="insBadges"></div>
+              </div>
+              <button id="btnInsSpeak" class="speak-round" title="朗读该词">🔊</button>
+            </div>
+
+            <div class="inspector-jpdef-box">
+              <div class="inspector-label">日本語での説明 <span id="insSourceTag" class="ins-source"></span></div>
+              <p class="inspector-jpdef" id="insJpDef">読み込み中…</p>
+            </div>
+
+            <div class="inspector-example-box hidden" id="insExampleBox">
+              <div class="inspector-label">用例</div>
+              <p class="inspector-example" id="insExample"></p>
+            </div>
+
+            <div class="inspector-meta-foot">
+              <span id="insClickStats">查看次数：1 次</span>
+              <span id="insColorLabel" class="color-pill c1">緑（1回目）</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Categorized Word Archive Panel -->
+        <section class="archive-card">
+          <div class="archive-head">
+            <div>
+              <div class="sidebar-kicker">WORD ARCHIVE</div>
+              <h3 class="archive-title">归档单词库 <span id="archiveTotalPill" class="count-pill">0</span></h3>
+            </div>
+            <button id="btnClearArchive" class="btn-text" title="清空归档词汇">清空</button>
+          </div>
+
+          <div class="archive-tabs" id="archiveScopeTabs">
+            <button class="chip active" data-arch-scope="all">全部</button>
+            <button class="chip" data-arch-scope="core">4,000語内</button>
+            <button class="chip" data-arch-scope="ext">収録外・ネット語</button>
+          </div>
+
+          <div class="archive-color-filter" id="archiveColorFilter">
+            <button class="cfilter active" data-cfilter="all" title="全部颜色">全</button>
+            <button class="cfilter cf-1" data-cfilter="1" title="绿色 (1次)"></button>
+            <button class="cfilter cf-2" data-cfilter="2" title="蓝色 (2次)"></button>
+            <button class="cfilter cf-3" data-cfilter="3" title="橙色 (3次)"></button>
+            <button class="cfilter cf-4" data-cfilter="4" title="红色 (4次)"></button>
+            <button class="cfilter cf-0" data-cfilter="0" title="恢复正常 (5次)"></button>
+          </div>
+
+          <div id="archiveList" class="archive-list"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Vocabulary Datasets (All 4 JLPT Levels parsed from user's uploaded files) -->
+  <script src="data/n5.js"></script>
+  <script src="data/n4.js"></script>
+  <script src="data/n3.js"></script>
+  <script src="data/n2.js"></script>
+  <script src="data/scene-map.js"></script>
+
+  <!-- Audio Engine & Application Logic -->
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dict.js"></script>
+  <script src="js/reader.js"></script>
+</body>
+</html>
